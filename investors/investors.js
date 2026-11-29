@@ -29,3 +29,9 @@ el('reset').addEventListener('click', () => {
   document.querySelectorAll('#strategy input, #strategy select').forEach(input => { input.value = ''; });
   review();
 });
+
+const linkedProgram = new URLSearchParams(window.location.search).get('program');
+if (Object.prototype.hasOwnProperty.call(paths, linkedProgram)) {
+  el('program').value = linkedProgram;
+  review();
+}

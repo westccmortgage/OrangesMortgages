@@ -122,6 +122,8 @@
       "home.desc": "Friendly, plain-English mortgage guidance across California — purchase, refinance, and investment loans, without pressure or jargon.",
 
       "nav.strategy": "Mortgage Strategy",
+      "nav.investors": "Investors",
+      "nav.investorFinancing": "Investor Financing",
       "promo.eyebrow": "Property-Location Intelligence",
       "promo.h2": "See your strategy, not just an estimate",
       "promo.p": "Orange reads your scenario against the county line — conforming vs jumbo, an estimated payment, and the smartest review path. Check your limit before you assume jumbo.",
@@ -322,6 +324,8 @@
       "home.desc": "Спросите Orange. Умное, дружелюбное сопровождение по ипотеке для покупателей, домовладельцев и инвесторов в Калифорнии — покупка, рефинансирование и инвест-кредиты, без давления и сложных терминов.",
 
       "nav.strategy": "Ипотечная стратегия",
+      "nav.investors": "Инвесторам",
+      "nav.investorFinancing": "Инвестиционное финансирование",
       "promo.eyebrow": "Интеллект по локации объекта",
       "promo.h2": "Стратегия, а не просто оценка",
       "promo.p": "Orange сверяет ваш сценарий с лимитом округа — conforming vs jumbo, примерный платёж и оптимальный путь рассмотрения. Проверьте лимит, прежде чем считать кредит джамбо.",
@@ -520,6 +524,8 @@
       "home.desc": "Pregúntale a Orange. Orientación hipotecaria inteligente y amigable para compradores, propietarios e inversionistas en California — compra, refinanciación e inversión, explicado sin presión ni tecnicismos.",
 
       "nav.strategy": "Estrategia hipotecaria",
+      "nav.investors": "Inversores",
+      "nav.investorFinancing": "Financiación para inversores",
       "promo.eyebrow": "Inteligencia por ubicación",
       "promo.h2": "Tu estrategia, no solo una estimación",
       "promo.p": "Orange compara tu escenario con el límite del condado — conforming vs jumbo, un pago estimado y la mejor vía de revisión. Verifica tu límite antes de asumir que es jumbo.",

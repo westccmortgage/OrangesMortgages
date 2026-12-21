@@ -62,3 +62,11 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Serve the same files at the video alias and in the site's /video/ directory.
+# Only the alias should override the main site's homepage.
+[[redirects]]
+  from = "https://video.orangesmortgages.com/*"
+  to = "/video/:splat"
+  status = 200
+  force = true

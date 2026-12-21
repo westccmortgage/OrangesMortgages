@@ -143,6 +143,8 @@
 
       "nav.family": "Family",
       "nav.academy": "Academy",
+      "nav.video": "Videos",
+      "nav.videoWatch": "Watch Orange",
       "fam.title": "The Orange Family — Mortgages with a Family Touch",
       "fam.desc": "Warm, trustworthy mortgage guidance for families across California — your first home, your next home, and building for the kids.",
       "fam.eyebrow": "🍊 The Orange Family",
@@ -345,6 +347,8 @@
 
       "nav.family": "Семья",
       "nav.academy": "Академия",
+      "nav.video": "Видео",
+      "nav.videoWatch": "Мультфильмы с Orange",
       "fam.title": "Семья Orange — ипотека по-семейному | Orange Mortgage",
       "fam.desc": "Знакомьтесь с семьёй Orange. Тёплое, надёжное сопровождение по ипотеке для семей в Калифорнии — первый дом, следующий дом и будущее для детей.",
       "fam.eyebrow": "🍊 Семья Orange",
@@ -545,6 +549,8 @@
 
       "nav.family": "Familia",
       "nav.academy": "Academia",
+      "nav.video": "Videos",
+      "nav.videoWatch": "Ver videos de Orange",
       "fam.title": "La Familia Orange — hipotecas con calidez de familia | Orange Mortgage",
       "fam.desc": "Conoce a la familia Orange. Orientación hipotecaria cálida y confiable para familias en California — tu primera casa, tu próxima casa y el futuro de los niños.",
       "fam.eyebrow": "🍊 La Familia Orange",
@@ -658,6 +664,10 @@
     document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
       var v = pick(lang, el.getAttribute("data-i18n-content"));
       if (v != null) el.setAttribute("content", v);
+    });
+
+    document.querySelectorAll('a[href="/video/"], a[href="/video/en/"]').forEach(function (link) {
+      link.setAttribute("href", lang === "ru" ? "/video/" : "/video/en/");
     });
 
     document.documentElement.lang = lang;

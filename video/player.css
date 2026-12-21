@@ -77,3 +77,11 @@ footer { margin-top: 28px; font-size: .95rem; }
   .toggle button { padding-inline: 7px; font-size: .8rem; }
 }
 @media (max-width: 355px) { .fruit { display: none; } }
+
+/* Keep the network links in the page flow, clear of the player controls. */
+body #peg-net-bar {
+  position: static;
+  width: calc(100% - 32px);
+  margin: 0 auto 24px;
+}
+body #peg-net-bar .pnb-act { min-width: 0; }

@@ -23,43 +23,43 @@
        (set equal to baseline for non-high-cost counties).
      ============================================================ */
   var DEFAULT_MARKET = "orange-county";
-  var LIMIT_YEAR = 2026;
+  var LIMIT_YEAR = 2027;
   var VERIFY = "Check current FHFA / Fannie Mae / HUD limits";
-  // FHFA 2026 Conforming Loan Limit Values (effective 2026-01-01):
-  //   baseline 1-unit $832,750 · high-cost ceiling 1-unit $1,249,125.
-  // County values below reflect FHFA's published 2026 1-unit limits.
-  var VERIFIED = "FHFA 2026 CLL — verified 2026-06-12";
+  // FHFA 2027 Conforming Loan Limit Values (effective 2027-01-01):
+  //   baseline 1-unit $855,400 · high-cost ceiling 1-unit $1,283,100.
+  // County values below reflect FHFA's published 2027 1-unit limits.
+  var VERIFIED = "FHFA 2027 CLL — verified 2026-12-22";
 
   var MARKETS = {
     "generic": {
       marketSlug: "generic", marketName: "", countyName: "", state: "",
-      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 832750, highBalanceLimit: 832750, fhaLimit: null,
+      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 855400, highBalanceLimit: 855400, fhaLimit: null,
       localDisclaimer: "", marketHeroCopy: "", lastVerifiedDate: VERIFY
     },
     "california": {
       marketSlug: "california", marketName: "California (high-cost)", countyName: "California", state: "CA",
-      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 832750, highBalanceLimit: 1249125, fhaLimit: null,
-      localDisclaimer: "California conforming limits vary by county; the configured value is the 2026 high-cost-area ceiling. Check the specific county.",
+      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 855400, highBalanceLimit: 1283100, fhaLimit: null,
+      localDisclaimer: "California conforming limits vary by county; the configured value is the 2027 high-cost-area ceiling. Check the specific county.",
       marketHeroCopy: "Buying in California? Don’t assume it has to be jumbo — compare your review path before you write the offer.",
       lastVerifiedDate: VERIFY
     },
     "orange-county": {
       marketSlug: "orange-county", marketName: "Orange County, CA", countyName: "Orange County", state: "CA",
-      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 832750, highBalanceLimit: 1249125, fhaLimit: null,
-      localDisclaimer: "Orange County is a high-cost area; the configured value is the 2026 high-cost ceiling.",
+      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 855400, highBalanceLimit: 1283100, fhaLimit: null,
+      localDisclaimer: "Orange County is a high-cost area; the configured value is the 2027 high-cost ceiling.",
       marketHeroCopy: "Buying in Orange County? Compare high-balance conforming vs jumbo before you write the offer.",
       lastVerifiedDate: VERIFIED
     },
     "los-angeles": {
       marketSlug: "los-angeles", marketName: "Los Angeles County, CA", countyName: "Los Angeles County", state: "CA",
-      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 832750, highBalanceLimit: 1249125, fhaLimit: null,
-      localDisclaimer: "Los Angeles County is a high-cost area; the configured value is the 2026 high-cost ceiling.",
+      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 855400, highBalanceLimit: 1283100, fhaLimit: null,
+      localDisclaimer: "Los Angeles County is a high-cost area; the configured value is the 2027 high-cost ceiling.",
       marketHeroCopy: "Buying in Los Angeles? Compare high-balance conforming vs jumbo before you write the offer.",
       lastVerifiedDate: VERIFIED
     },
     "custom": {
       marketSlug: "custom", marketName: "Your Market", countyName: "Your County", state: "US",
-      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 832750, highBalanceLimit: 832750, fhaLimit: null,
+      loanLimitYear: LIMIT_YEAR, baselineConformingLimit: 855400, highBalanceLimit: 855400, fhaLimit: null,
       localDisclaimer: "Configure this market in MARKETS['custom'].",
       marketHeroCopy: "Don’t assume it has to be jumbo — compare your review path before you write the offer.",
       lastVerifiedDate: VERIFY

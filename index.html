@@ -58,6 +58,38 @@
     "knowsLanguage": ["en", "ru", "es"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I compare Page 2, Box A of two California Loan Estimates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compare Page 2, Section A (Origination Charges, underwriting, processing, and discount points) minus Section J Lender Credits side by side. Two identical headline interest rates often differ by $4,000 to $12,000+ in upfront Box A fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What down payment and mortgage programs does Orange Mortgage offer in California?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Orange Mortgage (a brand of West Coast Capital Mortgage Inc., NMLS #2817729, CA DRE #02440065) guides California buyers and investors across Conventional (from 3%–5% down), FHA (from 3.5% down), VA (0% down eligible), Jumbo, Refinance, and DSCR investment loans in English, Russian, and Spanish."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should homebuyers avoid opening 0% store financing before mortgage closing day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lenders re-verify credit and debt-to-income (DTI) ratios right before loan funding. Opening furniture, appliance, or auto credit lines before escrow closes can recalculate DTI and delay or jeopardize final loan approval."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -148,9 +180,9 @@
                  alt="Orange, the friendly Orange County mortgage mascot, smiling and pointing upward in a navy suit and orange tie"
                  width="621" height="968" fetchpriority="high" decoding="async" />
             <img class="orange-hero__layer orange-hero__eyes" src="assets/orange-eyes-closed.webp"
-                 alt="" width="621" height="968" decoding="async" aria-hidden="true" />
+                 alt="Orange mascot blinking expression layer" width="621" height="968" decoding="async" aria-hidden="true" />
             <img class="orange-hero__layer orange-hero__leaf" src="assets/orange-leaf.webp"
-                 alt="" width="621" height="968" decoding="async" aria-hidden="true" />
+                 alt="Orange mascot green leaf accent" width="621" height="968" decoding="async" aria-hidden="true" />
           </figure>
           <span class="hero__shadow" aria-hidden="true"></span>
         </div>
@@ -522,6 +554,26 @@
         </form>
       </div>
     </section>
+
+    <section class="section" id="faq" aria-label="California Homebuyer Mortgage FAQ" style="padding-top:24px;padding-bottom:44px">
+      <div class="container">
+        <h2 style="font-size:1.55rem;margin-bottom:18px">California Mortgage &amp; Loan Estimate FAQ</h2>
+        <div style="display:grid;gap:16px;max-width:880px">
+          <div style="padding:18px 20px;border-radius:16px;background:rgba(255,154,31,0.06);border:1px solid rgba(255,154,31,0.22)">
+            <h3 style="font-size:1.05rem;margin:0 0 6px">How do I compare Page 2, Box A of two California Loan Estimates?</h3>
+            <p style="margin:0;line-height:1.55">Look past the headline interest rate and compare Page 2, Section A (Origination Charges, points, underwriting, and processing fees) minus Section J Lender Credits. Two identical rate quotes frequently differ by $4,000 to $12,000+ in upfront fee baggage.</p>
+          </div>
+          <div style="padding:18px 20px;border-radius:16px;background:rgba(255,154,31,0.06);border:1px solid rgba(255,154,31,0.22)">
+            <h3 style="font-size:1.05rem;margin:0 0 6px">What down payment and mortgage programs does Orange Mortgage offer in California?</h3>
+            <p style="margin:0;line-height:1.55">Orange Mortgage (West Coast Capital Mortgage Inc., NMLS #2817729 · CA DRE #02440065) supports Conventional (3%–20% down), FHA (from 3.5% down), VA, Jumbo, Refinance, and DSCR investment property loans across Orange County, Los Angeles, and all of California in English, Russian, and Spanish.</p>
+          </div>
+          <div style="padding:18px 20px;border-radius:16px;background:rgba(255,154,31,0.06);border:1px solid rgba(255,154,31,0.22)">
+            <h3 style="font-size:1.05rem;margin:0 0 6px">Why should homebuyers avoid opening 0% store financing before mortgage closing day?</h3>
+            <p style="margin:0;line-height:1.55">Underwriting performs a pre-funding credit refresh before escrow closes. Any new furniture, appliance, or auto credit inquiry or monthly obligation recalculates your debt-to-income (DTI) ratio right at the closing table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -571,7 +623,7 @@
   <div class="ask-orange" id="askOrange">
     <button class="ask-orange__fab" id="askOrangeFab" aria-expanded="false" aria-controls="askOrangePanel">
       <span class="ask-orange__avatar" aria-hidden="true">
-        <img src="assets/orange-cutout.webp" alt="" width="44" height="44" loading="lazy" />
+        <img src="assets/orange-cutout.webp" alt="Ask Orange assistant avatar" width="44" height="44" loading="lazy" />
       </span>
       <span class="ask-orange__label"><strong data-i18n="ask.fabTitle">Ask Orange</strong><small data-i18n="ask.fabSub">I'm here to help!</small></span>
       <span class="ask-orange__pulse" aria-hidden="true"></span>
@@ -580,7 +632,7 @@
     <div class="ask-orange__panel" id="askOrangePanel" role="dialog" aria-modal="false" aria-labelledby="askOrangeTitle" hidden>
       <div class="ask-orange__head">
         <span class="ask-orange__avatar ask-orange__avatar--lg" aria-hidden="true">
-          <img src="assets/orange-cutout.webp" alt="" width="56" height="56" loading="lazy" />
+          <img src="assets/orange-cutout.webp" alt="Ask Orange mortgage guide portrait" width="56" height="56" loading="lazy" />
         </span>
         <div>
           <strong id="askOrangeTitle" data-i18n="ask.title">Ask Orange</strong>

@@ -70,3 +70,46 @@
   to = "/video/:splat"
   status = 200
   force = true
+
+# First-party white-label Instagram Bio showcase & tracked shortlinks on orangesmortgages.com
+[[redirects]]
+  from = "/bio"
+  to = "https://pegasuscng.com/go/bio/orange"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/links"
+  to = "https://pegasuscng.com/go/bio/orange"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ru/bio"
+  to = "https://pegasuscng.com/go/bio/orange-ru"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ru/links"
+  to = "https://pegasuscng.com/go/bio/orange-ru"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/bio-ru"
+  to = "https://pegasuscng.com/go/bio/orange-ru"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cng-bio.css"
+  to = "https://pegasuscng.com/cng-bio.css"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/go/*"
+  to = "https://pegasuscng.com/go/:splat"
+  status = 200
+  force = true

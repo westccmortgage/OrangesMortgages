@@ -558,8 +558,9 @@
               <option data-i18n="ct.opt5">Not sure yet</option>
             </select>
           </label>
-          <label><span data-i18n="ct.message">Message</span><textarea name="message" rows="4" placeholder="Tell Orange a bit about what you're trying to do…" data-i18n-ph="ct.msgph"></textarea></label>
-          <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n="ct.submit">Ask Orange →</button>
+          <label><span data-i18n="ct.message">Message</span><textarea aria-describedby="request-help" name="message" rows="4" placeholder="Tell Orange a bit about what you're trying to do…" data-i18n-ph="ct.msgph"></textarea></label>
+          <p id="request-help" class="form__note" style="margin-bottom:16px">Your request goes to Orange by email. Leave out bank details, ID numbers and documents.</p>
+          <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n="ct.submit">Send request →</button>
           <p class="form__consent" data-i18n="ct.consent">By sending, you agree we may contact you about your request. <a href="/privacy">Privacy Policy</a></p>
           <p class="form__note" data-i18n="ct.note">By submitting this form, you agree to be contacted about your mortgage inquiry. This form is for general mortgage information only and does not constitute a loan approval or commitment to lend.</p>
         </form>
@@ -693,6 +694,16 @@
       let defaults;
       function render() {
         const lang = document.documentElement.lang;
+        const ui = ({
+          en: ["Send request →", "Your request goes to Orange by email. Leave out bank details, ID numbers and documents.", "Bank statements vs tax returns", "HELOC vs cash-out"],
+          ru: ["Отправить заявку →", "Заявка поступит в Orange по электронной почте. Не указывайте банковские реквизиты и номера удостоверений личности. Не отправляйте документы.", "Выписки или декларации", "HELOC или рефинансирование"],
+          es: ["Enviar solicitud →", "Orange recibirá tu solicitud por correo electrónico. No incluyas datos bancarios, números de identificación ni documentos.", "Extractos o declaraciones", "HELOC o refinanciamiento"]
+        })[lang] || null;
+        if (ui) {
+          document.getElementById("request-help").textContent = ui[1];
+          goal.querySelector('[value="Bank Statement vs Tax Returns"]').textContent = ui[2];
+          goal.querySelector('[value="HELOC vs Cash-Out Refinance"]').textContent = ui[3];
+        }
         const topic = [...topics.values()].find(item => item.value === goal.value);
         const labels = {
           en: ["Request my comparison", "Message (optional)"],
@@ -702,6 +713,10 @@
         const message = form.querySelector('[data-i18n="ct.message"]');
         const values = topic ? [...(topic[lang] || topic.en), ...(labels[lang] || labels.en)] : defaults;
         [heading.textContent, intro.textContent, button.textContent, message.textContent] = values;
+        if (!topic && ui) {
+          button.textContent = ui[0];
+          message.textContent = labels[lang][1];
+        }
         subject.value = topic ? originalSubject + " - " + topic.value : originalSubject;
         copy.querySelector(".cta__perks").style.display = topic ? "none" : "";
       }

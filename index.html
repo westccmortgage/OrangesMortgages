@@ -95,6 +95,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=20261218" />
+  <style>
+    #contact .cta__inner > * { min-width: 0; overflow-wrap: anywhere; }
+    #contact .cta__email { max-width: 100%; }
+    @media (max-width: 480px) {
+      #contact .cta__inner { gap: 22px; }
+      #contact .cta__form { padding: 16px; }
+      #contact .cta__form input, #contact .cta__form select { min-width: 0; }
+    }
+  </style>
 </head>
 <body>
 
@@ -544,11 +553,14 @@
               <option data-i18n="ct.opt2">Refinance</option>
               <option data-i18n="ct.opt3">Buy investment property</option>
               <option data-i18n="ct.opt4">Explore jumbo loan</option>
+              <option value="Bank Statement vs Tax Returns">Bank statements vs tax returns</option>
+              <option value="HELOC vs Cash-Out Refinance">HELOC vs cash-out</option>
               <option data-i18n="ct.opt5">Not sure yet</option>
             </select>
           </label>
-          <label><span data-i18n="ct.message">Message</span><textarea name="message" rows="4" placeholder="Tell Orange a bit about what you're trying to do…" data-i18n-ph="ct.msgph"></textarea></label>
-          <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n="ct.submit">Ask Orange →</button>
+          <label><span data-i18n="ct.message">Message</span><textarea aria-describedby="request-help" name="message" rows="4" placeholder="Tell Orange a bit about what you're trying to do…" data-i18n-ph="ct.msgph"></textarea></label>
+          <p id="request-help" class="form__note" style="margin-bottom:16px">Your request goes to Orange by email. Leave out bank details, ID numbers and documents.</p>
+          <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n="ct.submit">Send request →</button>
           <p class="form__consent" data-i18n="ct.consent">By sending, you agree we may contact you about your request. <a href="/privacy">Privacy Policy</a></p>
           <p class="form__note" data-i18n="ct.note">By submitting this form, you agree to be contacted about your mortgage inquiry. This form is for general mortgage information only and does not constitute a loan approval or commitment to lend.</p>
         </form>
@@ -652,5 +664,72 @@
 
   <script src="js/i18n.js?v=20261221-video"></script>
   <script src="js/main.js?v=20261125"></script>
+  <script>
+    // Keep the existing ask-orange form, attribution and delivery path.
+    (() => {
+      const form = document.getElementById("leadForm");
+      const goal = form.elements.namedItem("goal");
+      const subject = form.elements.namedItem("subject");
+      const copy = document.querySelector("#contact .cta__copy");
+      const heading = copy.querySelector("h2");
+      const intro = copy.querySelector("p");
+      const button = form.querySelector('button[type="submit"]');
+      const topics = new Map([
+        ["bank-statement", {
+          value: "Bank Statement vs Tax Returns",
+          en: ["Bank statements or tax returns?", "Request a review to compare how each method accounts for business expenses and which records you may need."],
+          ru: ["Выписки или декларации?", "Специалист объяснит, как при каждом способе учитывают расходы бизнеса и какие документы могут понадобиться."],
+          es: ["¿Estados de cuenta o declaraciones?", "Solicita una revisión para comparar cómo se consideran los gastos del negocio y qué documentos podrías necesitar."]
+        }],
+        ["heloc", {
+          value: "HELOC vs Cash-Out Refinance",
+          en: ["HELOC or cash-out refinance?", "Request a review to compare payments, closing costs and what happens to your current mortgage as you fund your renovation."],
+          ru: ["HELOC или рефинансирование?", "Специалист сравнит платежи, расходы на оформление и условия текущей ипотеки при двух способах оплатить ремонт."],
+          es: ["¿HELOC o refinanciamiento con retiro de efectivo?", "Solicita una revisión para comparar pagos, gastos de cierre y qué pasaría con tu hipoteca al financiar la remodelación."]
+        }]
+      ]);
+      const requested = topics.get(new URLSearchParams(location.search).get("inquiry"));
+      if (requested) goal.value = requested.value;
+      const originalSubject = subject.value;
+      let defaults;
+      function render() {
+        const lang = document.documentElement.lang;
+        const ui = ({
+          en: ["Send request →", "Your request goes to Orange by email. Leave out bank details, ID numbers and documents.", "Bank statements vs tax returns", "HELOC vs cash-out"],
+          ru: ["Отправить заявку →", "Заявка поступит в Orange по электронной почте. Не указывайте банковские реквизиты и номера удостоверений личности. Не отправляйте документы.", "Выписки или декларации", "HELOC или рефинансирование"],
+          es: ["Enviar solicitud →", "Orange recibirá tu solicitud por correo electrónico. No incluyas datos bancarios, números de identificación ni documentos.", "Extractos o declaraciones", "HELOC o refinanciamiento"]
+        })[lang] || null;
+        if (ui) {
+          document.getElementById("request-help").textContent = ui[1];
+          goal.querySelector('[value="Bank Statement vs Tax Returns"]').textContent = ui[2];
+          goal.querySelector('[value="HELOC vs Cash-Out Refinance"]').textContent = ui[3];
+        }
+        const topic = [...topics.values()].find(item => item.value === goal.value);
+        const labels = {
+          en: ["Request my comparison", "Message (optional)"],
+          ru: ["Запросить сравнение", "Сообщение (необязательно)"],
+          es: ["Solicitar comparación", "Mensaje (opcional)"]
+        };
+        const message = form.querySelector('[data-i18n="ct.message"]');
+        const values = topic ? [...(topic[lang] || topic.en), ...(labels[lang] || labels.en)] : defaults;
+        [heading.textContent, intro.textContent, button.textContent, message.textContent] = values;
+        if (!topic && ui) {
+          button.textContent = ui[0];
+          message.textContent = labels[lang][1];
+        }
+        subject.value = topic ? originalSubject + " - " + topic.value : originalSubject;
+        copy.querySelector(".cta__perks").style.display = topic ? "none" : "";
+      }
+      function refresh() {
+        defaults = [heading.textContent, intro.textContent, button.textContent,
+          form.querySelector('[data-i18n="ct.message"]').textContent];
+        render();
+      }
+      refresh();
+      document.addEventListener("om:lang", refresh);
+      goal.addEventListener("change", render);
+      window.addEventListener("pageshow", render);
+    })();
+  </script>
 </body>
 </html>

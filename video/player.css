@@ -85,3 +85,6 @@ body #peg-net-bar {
   margin: 0 auto 24px;
 }
 body #peg-net-bar .pnb-act { min-width: 0; }
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}

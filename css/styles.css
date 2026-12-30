@@ -853,3 +853,6 @@ html.menu-open { overflow: hidden; }
 .footer__social { display: flex; gap: 10px; margin-top: 16px; }
 .footer__social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.08); color: #aebbd4; transition: background .15s, color .15s; }
 .footer__social a:hover { background: var(--orange); color: #fff; }
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}

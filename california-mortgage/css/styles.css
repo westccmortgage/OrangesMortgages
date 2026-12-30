@@ -362,3 +362,6 @@ a { color: inherit; text-decoration: none; }
   .reveal { opacity: 1; transform: none; }
   .hero__content > * { opacity: 1; transform: none; }
 }
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}

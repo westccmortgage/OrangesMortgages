@@ -328,3 +328,6 @@
   .ao-introtopic, .ao-result, .ao-sit, .ao-next__chip { transition: none; }
   .ao-introtopic:hover, .ao-result:hover, .ao-sit:hover, .ao-next__chip:hover { transform: none; }
 }
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}
